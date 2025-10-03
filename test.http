@@ -1,0 +1,22 @@
+### Variáveis de arquivo (inline)
+@host = localhost
+@port = 8081
+@base = http://{{host}}:{{port}}
+@contentType = application/json
+
+### 1) Criar pedido 1
+POST {{base}}/pedidos
+Content-Type: {{contentType}}
+
+{
+  "descricao": "Pedido 1",
+  "valorTotal": 1400,
+  "itens": [
+      {
+        "id":1,
+        "nome": "leite",
+        "quantidade":2,
+        "preco":700
+      }
+  ]
+}

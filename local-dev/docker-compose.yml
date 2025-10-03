@@ -1,0 +1,32 @@
+version: '3.9'
+
+services:
+  postgres-ms-pedidos-cadastro:
+    image: postgres:15
+    container_name: postgres-db-ms-pedidos-cadastro
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mudar123
+      POSTGRES_DB: ms-pedido
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data-ms-pedidos-cadastro:/var/lib/postgresql/data
+
+  rabbitmq-ms-pedidos-cadastro:
+    image: rabbitmq:3-management
+    container_name: rabbitmq-broker-ms-pedidos-cadastro
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+    ports:
+      - "5672:5672"   # Porta para conexões de aplicações
+      - "15672:15672" # Dashboard de administração
+    volumes:
+      - rabbitmq_data-ms-pedidos-cadastro:/var/lib/rabbitmq
+
+volumes:
+  postgres_data-ms-pedidos-cadastro:
+  rabbitmq_data-ms-pedidos-cadastro:
